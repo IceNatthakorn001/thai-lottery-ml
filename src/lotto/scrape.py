@@ -50,3 +50,13 @@ def scrape_new(draws_csv: Path, raw_dir: Path, today: date, post: Poster = reque
     if new:
         save_draws(draws_csv, draws + new)
     return new
+
+
+def rebuild_from_raw(raw_dir: Path) -> list[Draw]:
+    """Read every saved GLO result file (YYYY-MM-DD.json) back into Draws."""
+    draws = []
+    for f in sorted(raw_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json")):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        data = r["data"]
+        draws.append(Draw(r["date"], data["first"]["number"][0]["value"], data["last2"]["number"][0]["value"]))
+    return draws

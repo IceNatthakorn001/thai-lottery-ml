@@ -55,3 +55,13 @@ def test_scrape_new_writes_nothing_when_api_fails(tmp_path):
     with pytest.raises(GloError):
         scrape_new(csv, raw, date(2026, 10, 18), lambda u, b: (503, ""), sleep=no_sleep)
     assert load_draws(csv) == [Draw("2026-10-16", "011781", "48")]
+
+
+def test_rebuild_from_raw_reads_all_draw_files(tmp_path):
+    import json
+    from lotto.scrape import rebuild_from_raw
+    for day, first, last2 in [("2026-10-16", "011781", "48"), ("2010-06-16", "500104", "73")]:
+        raw = json.loads(draw_text(day, first, last2))["response"]["result"]
+        (tmp_path / f"{day}.json").write_text(json.dumps(raw), encoding="utf-8")
+    (tmp_path / "_scanned_until.txt").write_text("2026-10-20\n")
+    assert rebuild_from_raw(tmp_path) == [Draw("2010-06-16", "500104", "73"), Draw("2026-10-16", "011781", "48")]
