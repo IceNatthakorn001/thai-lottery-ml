@@ -28,9 +28,9 @@ class Spy(Model):
 
 def test_no_leakage_model_never_sees_target():
     spy = Spy()
-    backtest(lambda: spy, list(range(200)), start=120, refit_every=6)  # value == index
-    assert spy.seen == [(t, t - 1) for t in range(120, 200)]
-    assert spy.fit_last == [t - 1 for t in range(120, 200, 6)]
+    backtest(lambda: spy, [i % 100 for i in range(200)], start=120, refit_every=6)  # value = index % 100
+    assert spy.seen == [(t, (t - 1) % 100) for t in range(120, 200)]
+    assert spy.fit_last == [(t - 1) % 100 for t in range(120, 200, 6)]
 
 
 def test_uniform_matches_chance():
