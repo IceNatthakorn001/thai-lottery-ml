@@ -1,0 +1,57 @@
+from datetime import date
+
+import pytest
+from helpers import draw_text, fake_post, no_sleep
+
+from lotto.glo import GloError
+from lotto.io import Draw, load_draws, save_draws
+from lotto.scrape import scrape_new, scrape_range
+
+
+def test_scrape_range_finds_irregular_dates(tmp_path):
+    # draws on Jan 17 and Dec 30 only — no 1st/16th assumption
+    texts = {"2007-01-17": (200, draw_text("2007-01-17", "123456", "56")),
+             "2007-12-30": (200, draw_text("2007-12-30", "654321", "21"))}
+    new = scrape_range(date(2007, 1, 1), date(2007, 12, 31), tmp_path, fake_post(texts), sleep=no_sleep)
+    assert [d.draw_date for d in new] == ["2007-01-17", "2007-12-30"]
+    assert (tmp_path / "2007-01-17.json").exists()
+    assert (tmp_path / "_scanned_until.txt").read_text().strip() == "2007-12-31"
+
+
+def test_scrape_new_resumes_and_noop_when_nothing_new(tmp_path):
+    csv, raw = tmp_path / "draws.csv", tmp_path / "raw"
+    raw.mkdir()
+    save_draws(csv, [Draw("2026-10-16", "011781", "48")])
+    post = fake_post({})
+    assert scrape_new(csv, raw, date(2026, 10, 20), post, sleep=no_sleep) == []
+    assert post.calls == ["2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20"]
+    assert load_draws(csv) == [Draw("2026-10-16", "011781", "48")]
+
+
+def test_scrape_new_skips_days_already_scanned(tmp_path):
+    csv, raw = tmp_path / "draws.csv", tmp_path / "raw"
+    raw.mkdir()
+    save_draws(csv, [Draw("2026-10-16", "011781", "48")])
+    (raw / "_scanned_until.txt").write_text("2026-10-19\n")
+    post = fake_post({})
+    scrape_new(csv, raw, date(2026, 10, 20), post, sleep=no_sleep)
+    assert post.calls == ["2026-10-20"]
+
+
+def test_scrape_new_appends_new_draw(tmp_path):
+    csv, raw = tmp_path / "draws.csv", tmp_path / "raw"
+    raw.mkdir()
+    save_draws(csv, [Draw("2026-10-16", "011781", "48")])
+    post = fake_post({"2026-11-01": (200, draw_text("2026-11-01", "000001", "01"))})
+    new = scrape_new(csv, raw, date(2026, 11, 1), post, sleep=no_sleep)
+    assert new == [Draw("2026-11-01", "000001", "01")]
+    assert load_draws(csv)[-1] == Draw("2026-11-01", "000001", "01")
+
+
+def test_scrape_new_writes_nothing_when_api_fails(tmp_path):
+    csv, raw = tmp_path / "draws.csv", tmp_path / "raw"
+    raw.mkdir()
+    save_draws(csv, [Draw("2026-10-16", "011781", "48")])
+    with pytest.raises(GloError):
+        scrape_new(csv, raw, date(2026, 10, 18), lambda u, b: (503, ""), sleep=no_sleep)
+    assert load_draws(csv) == [Draw("2026-10-16", "011781", "48")]
