@@ -48,7 +48,7 @@
   - `last2_ints(draws: list[Draw]) -> list[int]`
   - `DATA_DIR = Path("data")`, `DRAWS_CSV = DATA_DIR / "draws.csv"`
 
-- [ ] **Step 1:** Write `pyproject.toml` (setuptools, src layout, deps: `requests numpy pandas scipy statsmodels scikit-learn`; extra `dev`: `pytest jupyter matplotlib`). `.gitignore`: `__pycache__/ .venv/ *.egg-info .ipynb_checkpoints/`. Create venv and `pip install -e .[dev]`.
+- [ ] **Step 1:** Write `pyproject.toml` (setuptools, src layout, deps: `requests numpy pandas scipy statsmodels scikit-learn`; extra `dev`: `pytest jupyter matplotlib pyyaml`). `.gitignore`: `__pycache__/ .venv/ *.egg-info .ipynb_checkpoints/`. Create venv and `pip install -e .[dev]`.
 
 - [ ] **Step 2: Write failing tests**
 
@@ -161,7 +161,7 @@ def test_scrape_new_writes_nothing_when_api_fails(tmp_path):
 `draw_text(date, first, last2)` is a test helper that loads `glo_2026-10-16.json` and replaces `date`, `first.number[0].value`, `last2.number[0].value`. `DRAW_TEXT`/`NULL_TEXT` are the fixture file contents.
 
 - [ ] **Step 3:** Run `pytest tests/test_glo.py tests/test_scrape.py -v` → FAIL.
-- [ ] **Step 4:** Implement. `scrape_range` collects draws in memory and `scrape_new` calls `save_draws` only after the whole range succeeds (so a mid-range failure leaves the CSV untouched; `_scanned_until.txt` and raw files may advance, which is safe because raw files are re-read never and the draws from those raw days are recovered by Step 5 of Task 3's `rebuild_from_raw`).
+- [ ] **Step 4:** Implement. `scrape_range` collects draws in memory and `scrape_new` calls `save_draws` only after the whole range succeeds so a mid-range failure leaves the CSV untouched. `_scanned_until.txt` and raw files may advance before the failure; draws in those raw files are recovered by `rebuild_from_raw` (Task 3), which `backfill` and `update` merge into the CSV.
 - [ ] **Step 5:** Run tests → PASS.
 - [ ] **Step 6:** Commit `feat: GLO API client and day-scanning scraper`.
 
@@ -244,7 +244,7 @@ def test_run_all_shape():
 
 **Interfaces:**
 - Produces:
-  - `class Model(ABC)`: `name: str`; `fit(self, history: list[int]) -> None`; `predict_proba(self) -> np.ndarray` (shape `(100,)`, sums to 1, all finite, predicts the draw right after `history`); `top_k(self, k: int) -> list[int]` (concrete: indices of the k largest probs, ties broken by lower number).
+  - `class Model(ABC)`: `name: str`; `fit(self, history: list[int]) -> None`; `set_history(self, history: list[int]) -> None` (concrete: stores `self._history`; `fit` must also store it); `predict_proba(self) -> np.ndarray` (shape `(100,)`, sums to 1, all finite, predicts the draw right after the stored history); `top_k(self, k: int) -> list[int]` (concrete: indices of the k largest probs, ties broken by lower number).
   - `blend(p: np.ndarray) -> np.ndarray` in `base.py`: `0.95 * p + 0.05 / 100`, then renormalise.
   - `UniformModel` (`"uniform"`), `HotModel` (`"hot"`: counts+1 normalised), `ColdModel` (`"cold"`: score = draws since last seen, never-seen = len(history)+1, normalised).
   - `ALL_MODELS: dict[str, Callable[[], Model]]` in `models/__init__.py` (Task 6 adds the ML entries).
@@ -326,7 +326,7 @@ def test_learns_obvious_pattern(name):
 - Consumes: `ALL_MODELS`, `Model`.
 - Produces:
   - `@dataclass class BacktestResult: model: str; n: int; top1_rate: float; top10_rate: float; log_loss: float; p_value_top10: float; cumulative_top10: list[int]`
-  - `backtest(model_factory: Callable[[], Model], history: list[int], min_train: int = 120, refit_every: int = 1) -> BacktestResult` — for t in `range(min_train, len(history))`: refit on `history[:t]` when `(t - min_train) % refit_every == 0`, else reuse the fitted model **but** call `model.fit` with the longer history only on refit; to predict t without refit, the model must still condition on `history[:t]` → so `Model` gets `set_history(history: list[int]) -> None` (default: store history; `SklearnModel.predict_proba` uses the stored history's last 5).  `p_value_top10 = scipy.stats.binomtest(hits, n, 0.10, alternative="greater").pvalue`.
+  - `backtest(model_factory: Callable[[], Model], history: list[int], min_train: int = 120, refit_every: int = 1) -> BacktestResult` — for t in `range(min_train, len(history))`: call `model.fit(history[:t])` when `(t - min_train) % refit_every == 0`, otherwise `model.set_history(history[:t])`; then score `predict_proba()` against `history[t]`. `p_value_top10 = scipy.stats.binomtest(hits, n, 0.10, alternative="greater").pvalue`.
   - `run_backtests(history: list[int]) -> list[BacktestResult]` — all 6 models; ML `refit_every=6`, baselines 1.
 
 - [ ] **Step 1: Failing tests**
@@ -352,7 +352,7 @@ def test_cumulative_length():
     r = backtest(ALL_MODELS["hot"], [1] * 130); assert r.n == 10 and r.cumulative_top10[-1] == 10
 ```
 
-- [ ] **Step 2:** Run → FAIL. **Step 3:** Implement (add `set_history` to `Model` base with default `self._history = list(history)`; update baselines/ML so `predict_proba` reads the stored history; `fit` also calls `set_history`). **Step 4:** Run full suite `pytest -v` → PASS.
+- [ ] **Step 2:** Run → FAIL. **Step 3:** Implement. **Step 4:** Run full suite `pytest -v` → PASS.
 - [ ] **Step 5:** Commit `feat: walk-forward backtest without leakage`.
 
 ---
@@ -391,7 +391,7 @@ def test_score_is_idempotent(tmp_path):
     csv = tmp_path / "scores.csv"
     assert score_forecasts(D, tmp_path, csv) == 6
     assert score_forecasts(D, tmp_path, csv) == 0
-    rows = list(csv_reader(csv))
+    rows = list(csv.DictReader(csv.open(encoding="utf-8")))
     assert {r["draw_date"] for r in rows} == {"2026-10-16"} and {r["actual"] for r in rows} == {"48"}
 
 def test_unscored_until_next_draw(tmp_path):
@@ -425,8 +425,9 @@ def test_unscored_until_next_draw(tmp_path):
 - [ ] **Step 1: Failing tests**
 
 ```python
-def test_export_preserves_leading_zeros(tmp_path):  # small synthetic inputs
-    ...
+def test_export_preserves_leading_zeros(tmp_path):
+    draws = [Draw("2026-10-16", "011781", "07")]
+    export_all(draws, [], [], tmp_path / "scores.csv", tmp_path / "pred", tmp_path)
     assert json.loads((tmp_path / "draws.json").read_text())["draws"][0]["last2"] == "07"
 
 def test_update_noop_writes_nothing(tmp_path, monkeypatch):
