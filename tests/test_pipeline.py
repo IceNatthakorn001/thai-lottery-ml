@@ -17,7 +17,9 @@ def test_update_noop_writes_nothing(tmp_path):
     save_draws(tmp_path / "data/draws.csv", [Draw("2026-10-16", "011781", "48")])
     (tmp_path / "data/raw").mkdir(parents=True)
     (tmp_path / "site/data").mkdir(parents=True)
-    (tmp_path / "site/data/draws.json").write_text("{}")
+    (tmp_path / "site/data/draws.json").write_text('{"updated": "2026-10-16"}')
+    (tmp_path / "data/predictions").mkdir(parents=True)
+    (tmp_path / "data/predictions/after-2026-10-16.json").write_text("{}")
     before = snapshot(tmp_path)
     assert update(date(2026, 10, 20), post=lambda u, b: (200, NULL_TEXT), sleep=no_sleep, root=tmp_path) is False
     assert snapshot(tmp_path) == before
@@ -71,3 +73,23 @@ def test_update_recovers_draw_left_in_raw_after_failed_run(tmp_path, monkeypatch
     (tmp_path / "site/data/draws.json").write_text("{}")
     assert update(last + timedelta(days=5), post=lambda u, b: (200, NULL_TEXT), sleep=no_sleep, root=tmp_path) is True
     assert load_draws(tmp_path / "data/draws.csv")[-1] == Draw(lost, "654321", "21")
+
+
+def test_update_heals_missing_forecast_and_stale_site(tmp_path, monkeypatch):
+    # a previous local run crashed after saving the draw but before forecasting/exporting
+    monkeypatch.setattr(backtest_mod, "ML_REFIT_EVERY", 40)
+    draws = synth(200, 130)
+    save_draws(tmp_path / "data/draws.csv", draws)
+    (tmp_path / "data/raw").mkdir(parents=True)
+    (tmp_path / "site/data").mkdir(parents=True)
+    (tmp_path / "site/data/draws.json").write_text('{"updated": "1999-01-01"}')
+    last = date.fromisoformat(draws[-1].draw_date)
+    assert update(last, post=lambda u, b: (200, NULL_TEXT), sleep=no_sleep, root=tmp_path) is True
+    assert (tmp_path / f"data/predictions/after-{draws[-1].draw_date}.json").exists()
+    assert json.loads((tmp_path / "site/data/draws.json").read_text())["updated"] == draws[-1].draw_date
+
+
+def test_update_without_draws_explains(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit, match="backfill"):
+        update(date(2026, 10, 20), post=lambda u, b: (200, NULL_TEXT), sleep=no_sleep, root=tmp_path)

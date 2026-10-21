@@ -27,3 +27,11 @@ def test_body_is_zero_padded():
 def test_fetch_draw_raises_on_api_failure(resp):
     with pytest.raises(GloError):
         fetch_draw(date(2026, 10, 16), lambda u, b: resp)
+
+
+def test_placeholder_values_raise_glo_error():
+    import json
+    j = json.loads(DRAW_TEXT)
+    j["response"]["result"]["data"]["first"]["number"][0]["value"] = "xxxxxx"
+    with pytest.raises(GloError, match="2026-10-16"):
+        fetch_draw(date(2026, 10, 16), lambda u, b: (200, json.dumps(j)))

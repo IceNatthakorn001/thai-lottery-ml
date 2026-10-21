@@ -34,3 +34,9 @@ def test_draw_rejects_bad_values(args):
 
 def test_last2_ints():
     assert last2_ints([Draw("2026-10-16", "011781", "07")]) == [7]
+
+
+def test_draws_csv_uses_lf(tmp_path):
+    p = tmp_path / "d.csv"
+    save_draws(p, [Draw("2026-10-16", "011781", "07")])
+    assert b"\r\n" not in p.read_bytes()

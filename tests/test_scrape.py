@@ -34,8 +34,8 @@ def test_scrape_new_skips_days_already_scanned(tmp_path):
     save_draws(csv, [Draw("2026-10-16", "011781", "48")])
     (raw / "_scanned_until.txt").write_text("2026-10-19\n")
     post = fake_post({})
-    scrape_new(csv, raw, date(2026, 10, 20), post, sleep=no_sleep)
-    assert post.calls == ["2026-10-20"]
+    scrape_new(csv, raw, date(2026, 10, 30), post, sleep=no_sleep)
+    assert post.calls[0] == "2026-10-20"  # far from today: resumes after the marker
 
 
 def test_scrape_new_appends_new_draw(tmp_path):
@@ -65,3 +65,13 @@ def test_rebuild_from_raw_reads_all_draw_files(tmp_path):
         (tmp_path / f"{day}.json").write_text(json.dumps(raw), encoding="utf-8")
     (tmp_path / "_scanned_until.txt").write_text("2026-10-20\n")
     assert rebuild_from_raw(tmp_path) == [Draw("2010-06-16", "500104", "73"), Draw("2026-10-16", "011781", "48")]
+
+
+def test_draw_day_rescanned_when_results_were_late(tmp_path):
+    csv, raw = tmp_path / "draws.csv", tmp_path / "raw"
+    raw.mkdir()
+    save_draws(csv, [Draw("2026-10-16", "011781", "48")])
+    scrape_new(csv, raw, date(2026, 11, 1), fake_post({}), sleep=no_sleep)  # results not out yet
+    late = fake_post({"2026-11-01": (200, draw_text("2026-11-01", "000001", "01"))})
+    assert scrape_new(csv, raw, date(2026, 11, 1), late, sleep=no_sleep) == [Draw("2026-11-01", "000001", "01")]
+    assert scrape_new(csv, raw, date(2026, 11, 2), late, sleep=no_sleep) == []  # not reported twice

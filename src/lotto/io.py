@@ -42,7 +42,7 @@ def save_draws(path: Path, draws: list[Draw]) -> None:
     unique = {d.draw_date: d for d in draws}
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(FIELDS)
         for d in sorted(unique.values(), key=lambda d: d.draw_date):
             w.writerow([d.draw_date, d.first_prize, d.last2])

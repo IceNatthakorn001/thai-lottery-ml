@@ -46,4 +46,6 @@ def fetch_draw(day: date, post: Poster = requests_poster) -> tuple[Draw, dict] |
         draw = Draw(result["date"], data["first"]["number"][0]["value"], data["last2"]["number"][0]["value"])
     except (KeyError, IndexError, TypeError) as e:
         raise GloError(f"{day}: unexpected response shape") from e
+    except ValueError as e:  # e.g. placeholder digits while the draw is still being broadcast
+        raise GloError(f"{day}: incomplete result: {e}") from e
     return draw, result

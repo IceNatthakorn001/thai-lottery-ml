@@ -37,3 +37,4 @@ def test_export_contents(tmp_path):
     assert len(live["leaderboard"]) == 6 and len(live["history"]) == 6
     hot = next(x for x in live["leaderboard"] if x["model"] == "hot")
     assert hot["n"] == 1 and hot["top10_hits"] in (0, 1)
+    assert all(isinstance(h["top10_hit"], int) and isinstance(h["top1_hit"], int) for h in live["history"])

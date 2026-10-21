@@ -49,3 +49,18 @@ def test_score_uses_first_draw_after_forecast(tmp_path):
 def test_unscored_until_next_draw(tmp_path):
     write_forecast(D, tmp_path, "t", CH)
     assert score_forecasts(D, tmp_path, tmp_path / "s.csv") == 0
+
+
+def test_empty_scores_file_gets_header(tmp_path):
+    write_forecast(D[:1], tmp_path, "t", CH)
+    scores = tmp_path / "scores.csv"
+    scores.write_text("")
+    assert score_forecasts(D, tmp_path, scores) == 6
+    rows = list(csv.DictReader(scores.open(encoding="utf-8")))
+    assert len(rows) == 6 and rows[0]["model"] == "uniform"
+
+
+def test_scores_csv_uses_lf(tmp_path):
+    write_forecast(D[:1], tmp_path, "t", CH)
+    score_forecasts(D, tmp_path, tmp_path / "s.csv")
+    assert b"\r\n" not in (tmp_path / "s.csv").read_bytes()

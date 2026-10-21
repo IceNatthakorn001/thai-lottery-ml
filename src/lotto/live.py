@@ -55,10 +55,10 @@ def score_forecasts(draws: list[Draw], pred_dir: Path, scores_csv: Path) -> int:
                              "actual": nxt.last2, "top1_hit": int(m["top10"][0] == nxt.last2),
                              "top10_hit": int(nxt.last2 in m["top10"])})
     if new_rows:
-        new_file = not scores_csv.exists()
+        new_file = not scores_csv.exists() or scores_csv.stat().st_size == 0
         scores_csv.parent.mkdir(parents=True, exist_ok=True)
         with scores_csv.open("a", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=SCORE_FIELDS)
+            w = csv.DictWriter(f, fieldnames=SCORE_FIELDS, lineterminator="\n")
             if new_file:
                 w.writeheader()
             w.writerows(new_rows)

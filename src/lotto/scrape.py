@@ -13,6 +13,7 @@ from lotto.io import Draw, load_draws, save_draws
 GLO_START = date(2010, 1, 1)
 SCANNED = "_scanned_until.txt"
 SLEEP_SECONDS = 0.5
+RESCAN_DAYS = 3
 
 
 def scrape_range(start: date, end: date, raw_dir: Path, post: Poster = requests_poster,
@@ -45,8 +46,14 @@ def scrape_new(draws_csv: Path, raw_dir: Path, today: date, post: Poster = reque
     marks = [date.fromisoformat(draws[-1].draw_date)] if draws else []
     if (s := _scanned_until(raw_dir)) is not None:
         marks.append(s)
-    start = max(marks) + timedelta(days=1) if marks else GLO_START
-    new = scrape_range(start, today, raw_dir, post, sleep)  # raises before the CSV is touched
+    if marks:
+        # Always re-check the last few days: results may not have been out yet on the last run
+        start = min(max(marks) + timedelta(days=1), today - timedelta(days=RESCAN_DAYS - 1))
+    else:
+        start = GLO_START
+    known = {d.draw_date for d in draws}
+    found = scrape_range(start, today, raw_dir, post, sleep)  # raises before the CSV is touched
+    new = [d for d in found if d.draw_date not in known]
     if new:
         save_draws(draws_csv, draws + new)
     return new

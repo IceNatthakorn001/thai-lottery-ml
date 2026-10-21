@@ -53,7 +53,7 @@ def export_all(draws: list[Draw], tests: list[TestResult], selection: dict, back
         "selection": selection,
         "results": [asdict(b) for b in backtests],
     })
-    rows = read_scores(scores_csv)
+    rows = [{**r, "top1_hit": int(r["top1_hit"]), "top10_hit": int(r["top10_hit"])} for r in read_scores(scores_csv)]
     _write(out_dir / "live.json", {
         "next_forecast": _latest_forecast(pred_dir),
         "leaderboard": _leaderboard(rows),
