@@ -15,16 +15,22 @@ class Spy(Model):
     def __init__(self):
         super().__init__()
         self.seen = []
+        self.fit_last = []
+
+    def fit(self, history):
+        super().fit(history)
+        self.fit_last.append(history[-1])
 
     def predict_proba(self):
-        self.seen.append(len(self._history))
+        self.seen.append((len(self._history), self._history[-1]))
         return np.full(100, 0.01)
 
 
 def test_no_leakage_model_never_sees_target():
     spy = Spy()
-    backtest(lambda: spy, list(range(100)) * 2, start=120, refit_every=6)
-    assert spy.seen == list(range(120, 200))
+    backtest(lambda: spy, list(range(200)), start=120, refit_every=6)  # value == index
+    assert spy.seen == [(t, t - 1) for t in range(120, 200)]
+    assert spy.fit_last == [t - 1 for t in range(120, 200, 6)]
 
 
 def test_uniform_matches_chance():
