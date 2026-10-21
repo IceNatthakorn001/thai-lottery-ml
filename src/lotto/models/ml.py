@@ -51,6 +51,6 @@ class SklearnModel(Model):
 
 FACTORIES: dict[str, Callable[[], ClassifierMixin]] = {
     "logistic": lambda: LogisticRegression(max_iter=1000, C=0.1),
-    "gbm": lambda: HistGradientBoostingClassifier(max_iter=50, max_depth=3, random_state=0),
-    "mlp": lambda: MLPClassifier(hidden_layer_sizes=(64,), alpha=1e-3, max_iter=500, random_state=0),
+    "gbm": lambda: HistGradientBoostingClassifier(max_iter=20, max_depth=3, random_state=0),
+    "mlp": lambda: MLPClassifier(hidden_layer_sizes=(64,), alpha=1e-3, max_iter=200, random_state=0),
 }
