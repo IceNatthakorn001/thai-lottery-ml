@@ -18,7 +18,7 @@ updates itself every draw. Success does NOT depend on any model winning.
 
 - Randomness tests: first prize (each of 6 digit positions) and last-2 digits.
 - Prediction target: last-2 digits (100 classes, chance top-1 = 1%).
-- Not in scope: 3-digit prizes, near prizes, any "lucky number" product.
+- Not in scope: 3-digit prizes, near prizes, any "lucky number" product, LSTM.
 
 ## Data
 
@@ -29,10 +29,22 @@ updates itself every draw. Success does NOT depend on any model winning.
     plus `response.result.date` (`YYYY-MM-DD`).
   - A non-draw day returns HTTP 200 with `"response": null`.
   - Verified 2026-10-22: data exists from 2010; 2008–2009 return null.
+- Historical source (one-time import, never called by CI): myhora.com
+  `https://myhora.com/lottery/stats.aspx?mx=09&vx=35` — one HTML page listing
+  every draw from 16 Sep 1991 (2534 BE) to today (840 rows verified 2026-10-22).
+  Each row: day, Thai month name, BE year, first prize, …, last-2 (2 ตัวล่าง).
+  The page sits behind Cloudflare and sometimes returns a "Just a moment..."
+  challenge; retry up to 5 times, then fail. The saved HTML goes to
+  `data/raw/myhora_vx35.html`.
+- First prize had 7 digits before 1995. 6-digit first prizes start 1 Jan 1995.
+  Draws before that keep the 7-digit value; first-prize tests use 6-digit draws only.
+- Cross-check: for every draw date in both sources (2010 →), first prize and
+  last-2 must match exactly; any mismatch fails the import. Merged data uses
+  myhora for dates before the first GLO draw and GLO from then on.
 - Draw dates are irregular (usually 1st and 16th; also Jan 17, May 2, Dec 30,
   and skipped draws such as May 2020). So the scraper scans every calendar day
   and never assumes a schedule.
-- Expected size: about 400 draws (2010 → today).
+- Expected size: about 840 draws for last-2 (1991 →), about 760 with a 6-digit first prize (1995 →).
 - Clean store: `data/draws.csv` with columns `draw_date,first_prize,last2`,
   all read and written as strings (leading zeros matter).
 - Raw store: `data/raw/YYYY-MM-DD.json`, one file per draw day.
@@ -68,16 +80,31 @@ All share one interface: `fit(history: list[int])`, `predict_proba() -> 100 floa
 - Baselines: `uniform`, `hot` (frequency, Laplace +1), `cold` (draws since last seen).
 - ML: `logistic` (multinomial logistic regression), `gbm`
   (HistGradientBoosting), `mlp` (small neural net). Features: one-hot of the
-  tens and units digits of the last 5 draws (100 features).
-- LSTM dropped: PyTorch adds a large CI install for ~400 samples; `mlp`
-  covers the neural-net case.
+  tens and units digits of the last L draws (20 × L features), L ∈ {5, 10, 20}.
+- LSTM dropped (user agreed): PyTorch adds a large CI install; `mlp` covers the neural-net case.
 - Classes never seen in training get probability 0 from sklearn; outputs are
   expanded to 100 classes and blended `0.95 * p + 0.05 / 100` so log-loss stays finite.
+
+### Time split (no peeking)
+
+| Period | Draws | Use |
+|---|---|---|
+| Validation | before 2010-01-01 (~440) | pick L for each ML model |
+| Test | 2010-01-01 → today (~400) | one final backtest with the chosen L |
+| Live | future draws | forecast log |
+
+- Selection: for each ML model and each L, walk-forward over the validation
+  period only; pick the L with the lowest mean log-loss (tie → smaller L).
+  All 9 validation scores are published, not just the winner.
+- Selection is saved to `data/selection.json` and reused on later runs (the
+  validation period never changes). Baselines have no settings.
+- The test period result is the headline number. L is never re-picked using test or live data.
 
 ### Backtest
 
 - Walk-forward: first 120 draws train only; for each later draw t, fit on
   draws before t, predict t. Baselines refit every draw; ML refit every 6 draws.
+- In the test period, models train on all draws before t (including the validation period).
 - Metrics: top-1 hit rate (chance 0.01), top-10 hit rate (chance 0.10), mean
   log-loss (chance ln 100 ≈ 4.605), and a one-sided binomial p-value for top-10 hits vs 0.10.
 
@@ -111,6 +138,12 @@ live leaderboard, methodology. Works at phone width, light and dark mode.
 
 pytest. HTTP is injected (no network in tests). Fixtures are real recorded
 API responses. A leakage test proves no model sees draw t when predicting t.
+
+## Runs without Claude
+
+After setup, everything runs on GitHub Actions (free for public repos). No
+Claude subscription is needed. Human action is needed only if the GLO API
+changes (the job fails and GitHub emails the owner). The README says this.
 
 ## Deliverables
 
