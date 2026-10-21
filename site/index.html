@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thai Lottery ML Test</title>
+<meta name="description" content="Can machine learning predict the Thai Government Lottery? 35 years of draws, a strict time split, and a live forecast log.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">Data science experiment</p>
+    <h1>Can machine learning predict the Thai lottery?</h1>
+    <p id="verdict" class="verdict">Loading results…</p>
+    <p id="meta" class="meta"></p>
+  </header>
+
+  <section id="randomness">
+    <h2>1. Are the draws random?</h2>
+    <p>If the lottery is fair, every number is equally likely and past draws say nothing about the next one.
+       We run 14 standard tests. A p-value below 0.05 would flag a pattern.</p>
+    <div class="table-wrap"><table id="tests-table"></table></div>
+    <p class="note" id="bonf-note"></p>
+    <h3>First prize digits by position</h3>
+    <p class="note">Each line is one digit position of the 6-digit first prize. A fair lottery keeps every digit near 10%.</p>
+    <div class="chart"><canvas id="digits-chart"></canvas></div>
+  </section>
+
+  <section id="backtest">
+    <h2>2. Backtest: models vs chance</h2>
+    <p>Each model sees only past draws and names its 10 most likely last-2 numbers for the next draw.
+       Picking 10 of 100 numbers at random hits <strong>10%</strong> of the time.
+       Scored on the <strong>test period</strong> (<span class="split"></span> → today), which was never used to tune anything.</p>
+    <div class="chart"><canvas id="bt-chart"></canvas></div>
+    <div class="table-wrap"><table id="bt-table"></table></div>
+    <p class="note">Six models are compared, so a single p-value under 0.05 can happen by luck; the Bonferroni threshold is 0.05 / 6 ≈ 0.0083.
+       The "cold" model puts almost no weight on the most recent number, so its log-loss is poor by design.</p>
+    <h3>Cumulative top-10 hits</h3>
+    <div class="chart"><canvas id="cum-chart"></canvas></div>
+  </section>
+
+  <section id="live">
+    <h2>3. Live forecast log</h2>
+    <p>Backtests can be fooled. So before every draw, each model's top-10 is committed to the public git history.
+       After the draw it is scored automatically. Nobody can edit a forecast after the fact.</p>
+    <h3>Next draw</h3>
+    <p class="note" id="next-meta"></p>
+    <div class="table-wrap"><table id="next-table"></table></div>
+    <h3>Leaderboard</h3>
+    <div class="table-wrap"><table id="lb-table"></table></div>
+  </section>
+
+  <section id="method">
+    <h2>4. How it works</h2>
+    <ul>
+      <li><strong>Data:</strong> official GLO results API from 2010; myhora.com history from 1991, checked draw-by-draw against GLO where both exist. Before 1995 the first prize had 7 digits, so first-prize tests start in 1995.</li>
+      <li><strong>Time split:</strong> validation (1991 → <span class="split"></span>) picks how many past draws (5, 10 or 20) each ML model looks at; the test period is scored once with those choices; the live log tests the future.</li>
+      <li id="sel-line"><strong>Validation choices:</strong> …</li>
+      <li><strong>Walk-forward:</strong> to predict draw <em>t</em>, a model is trained only on draws before <em>t</em>. An automated test checks this.</li>
+      <li><strong>Models:</strong> uniform (pure chance), hot (most frequent), cold (longest absent), logistic regression, gradient boosting, and a small neural network (MLP). An LSTM was skipped: too heavy for a few hundred draws.</li>
+      <li><strong>Automation:</strong> GitHub Actions checks for a new draw every day and rebuilds this page.</li>
+    </ul>
+    <p><a id="repo-link" href="#">Source code and notebook</a></p>
+  </section>
+  <footer><p>This project tests whether the lottery is predictable. Do not use it to buy tickets.</p></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
