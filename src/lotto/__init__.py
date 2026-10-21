@@ -1,0 +1,1 @@
+"""Thai lottery ML test."""

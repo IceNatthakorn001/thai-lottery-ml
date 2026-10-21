@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lotto"
+version = "0.1.0"
+description = "Can machine learning predict the Thai lottery? An honest test."
+requires-python = ">=3.11"
+dependencies = ["requests", "numpy", "pandas", "scipy", "statsmodels", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter", "matplotlib", "pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
