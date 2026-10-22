@@ -37,7 +37,11 @@ function baseChartOptions(yTitle) {
 
 function renderRandomness(r, draws) {
   el("bonf-note").textContent =
-    `With 14 tests, about one could fail by chance at 0.05; the stricter Bonferroni threshold is ${r.bonferroni_alpha.toFixed(4)}.`;
+    `With 14 tests, about one could fail by chance at 0.05; the stricter Bonferroni threshold is ${r.bonferroni_alpha.toFixed(4)}.` +
+    (r.tests.some((t) => t.p_value < r.bonferroni_alpha)
+      ? ` Below even that: ${r.tests.filter((t) => t.p_value < r.bonferroni_alpha)
+          .map((t) => t.target.replace("first_prize_", "1st prize ")).join(", ")}. A skewed first-prize digit says nothing about the last-2 prize, which is drawn separately; the notebook breaks it down by era.`
+      : "");
   table("tests-table", ["Test", "Target", "p-value", "Result"], r.tests.map((t) => [
     td(TEST_LABELS[t.name] || t.name), td(t.target.replace("first_prize_", "1st prize ")),
     td(fmtP(t.p_value), "num"),
