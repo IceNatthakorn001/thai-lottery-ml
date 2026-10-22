@@ -1,0 +1,64 @@
+{
+ "split_date": "2010-01-01",
+ "chosen": {
+  "logistic": 5,
+  "gbm": 20,
+  "mlp": 20
+ },
+ "scores": [
+  {
+   "model": "logistic",
+   "lags": 5,
+   "log_loss": 4.923896573682478,
+   "top10_rate": 0.1
+  },
+  {
+   "model": "logistic",
+   "lags": 10,
+   "log_loss": 4.938083083575385,
+   "top10_rate": 0.1125
+  },
+  {
+   "model": "logistic",
+   "lags": 20,
+   "log_loss": 4.957671052359701,
+   "top10_rate": 0.103125
+  },
+  {
+   "model": "gbm",
+   "lags": 5,
+   "log_loss": 5.452140668679463,
+   "top10_rate": 0.1125
+  },
+  {
+   "model": "gbm",
+   "lags": 10,
+   "log_loss": 5.350308142484173,
+   "top10_rate": 0.125
+  },
+  {
+   "model": "gbm",
+   "lags": 20,
+   "log_loss": 5.336859279529507,
+   "top10_rate": 0.115625
+  },
+  {
+   "model": "mlp",
+   "lags": 5,
+   "log_loss": 5.760695152491822,
+   "top10_rate": 0.11875
+  },
+  {
+   "model": "mlp",
+   "lags": 10,
+   "log_loss": 5.583090087953208,
+   "top10_rate": 0.11875
+  },
+  {
+   "model": "mlp",
+   "lags": 20,
+   "log_loss": 5.527340544754496,
+   "top10_rate": 0.109375
+  }
+ ]
+}
