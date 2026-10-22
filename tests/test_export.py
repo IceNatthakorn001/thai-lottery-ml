@@ -18,8 +18,8 @@ def test_export_preserves_leading_zeros(tmp_path):
 def test_export_contents(tmp_path):
     draws = [Draw("2026-10-01", "111111", "11"), Draw("2026-10-16", "011781", "48")]
     pred = tmp_path / "pred"
-    write_forecast(draws[:1], pred, "t1", {"logistic": 5, "gbm": 5, "mlp": 5})
-    write_forecast(draws, pred, "t2", {"logistic": 5, "gbm": 5, "mlp": 5})
+    write_forecast(draws[:1], pred, "2026-10-01T10:00:00+00:00", {"logistic": 5, "gbm": 5, "mlp": 5})
+    write_forecast(draws, pred, "2026-10-16T10:00:00+00:00", {"logistic": 5, "gbm": 5, "mlp": 5})
     from lotto.live import score_forecasts
     score_forecasts(draws, pred, tmp_path / "scores.csv")
     tests = [TestResult("chi2_uniform", "last2", 1.0, 0.5, True)]

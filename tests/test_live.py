@@ -25,7 +25,7 @@ def test_top10_are_two_char_strings(tmp_path):
 
 
 def test_score_is_idempotent(tmp_path):
-    write_forecast(D[:1], tmp_path, "t", CH)  # after-2026-10-01
+    write_forecast(D[:1], tmp_path, "2026-10-01T10:00:00+00:00", CH)  # after-2026-10-01
     scores = tmp_path / "scores.csv"
     assert score_forecasts(D, tmp_path, scores) == 6
     assert score_forecasts(D, tmp_path, scores) == 0
@@ -36,7 +36,7 @@ def test_score_is_idempotent(tmp_path):
 
 
 def test_score_uses_first_draw_after_forecast(tmp_path):
-    write_forecast(D[:1], tmp_path, "t", CH)
+    write_forecast(D[:1], tmp_path, "2026-10-01T10:00:00+00:00", CH)
     later = D + [Draw("2026-11-01", "222222", "22")]
     scores = tmp_path / "scores.csv"
     score_forecasts(later, tmp_path, scores)
@@ -52,7 +52,7 @@ def test_unscored_until_next_draw(tmp_path):
 
 
 def test_empty_scores_file_gets_header(tmp_path):
-    write_forecast(D[:1], tmp_path, "t", CH)
+    write_forecast(D[:1], tmp_path, "2026-10-01T10:00:00+00:00", CH)
     scores = tmp_path / "scores.csv"
     scores.write_text("")
     assert score_forecasts(D, tmp_path, scores) == 6
@@ -61,6 +61,17 @@ def test_empty_scores_file_gets_header(tmp_path):
 
 
 def test_scores_csv_uses_lf(tmp_path):
-    write_forecast(D[:1], tmp_path, "t", CH)
+    write_forecast(D[:1], tmp_path, "2026-10-01T10:00:00+00:00", CH)
     score_forecasts(D, tmp_path, tmp_path / "s.csv")
     assert b"\r\n" not in (tmp_path / "s.csv").read_bytes()
+
+
+def test_forecast_made_on_or_after_draw_day_is_not_scored(tmp_path):
+    # job recovered late: forecast "after 10-01" written on 10-16 Bangkok time, the day of the draw it targets
+    write_forecast(D[:1], tmp_path, "2026-10-15T17:00:00+00:00", CH)  # = 2026-10-16 00:00 Bangkok
+    assert score_forecasts(D, tmp_path, tmp_path / "s.csv") == 0
+
+
+def test_forecast_made_day_before_draw_is_scored(tmp_path):
+    write_forecast(D[:1], tmp_path, "2026-10-15T16:59:59+00:00", CH)  # = 2026-10-15 23:59 Bangkok
+    assert score_forecasts(D, tmp_path, tmp_path / "s.csv") == 6

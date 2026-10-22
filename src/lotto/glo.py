@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from datetime import date
 from typing import Callable
 
@@ -18,9 +19,31 @@ class GloError(Exception):
     """The API answered with an error or something we cannot read."""
 
 
-def requests_poster(url: str, body: dict) -> tuple[int, str]:
+def _plain_post(url: str, body: dict) -> tuple[int, str]:
     r = requests.post(url, json=body, timeout=30)
     return r.status_code, r.text
+
+
+def with_retries(post: Poster, tries: int = 4, sleep: Callable[[float], None] = time.sleep,
+                 backoff: float = 5.0) -> Poster:
+    """Retry timeouts, connection errors, 5xx and 429 so one blip doesn't fail the daily job."""
+    def retrying(url: str, body: dict) -> tuple[int, str]:
+        for attempt in range(1, tries + 1):
+            last = attempt == tries
+            try:
+                status, text = post(url, body)
+            except requests.RequestException:
+                if last:
+                    raise
+            else:
+                if not (status == 429 or status >= 500) or last:
+                    return status, text
+            sleep(backoff * attempt)
+        raise AssertionError("unreachable")
+    return retrying
+
+
+requests_poster: Poster = with_retries(_plain_post)
 
 
 def fetch_draw(day: date, post: Poster = requests_poster) -> tuple[Draw, dict] | None:
