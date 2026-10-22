@@ -1,0 +1,752 @@
+{
+ "youtube_url": "https://www.youtube.com/watch?v=HFDOLhO-jg0",
+ "pdf_url": "https://api.glo.or.th/utility/file/download/721ddbe4-855e-4f45-a22d-659b5998f011",
+ "date": "2021-11-01",
+ "period": [
+  41,
+  42
+ ],
+ "remark": null,
+ "status": 1,
+ "sheetId": "ad1760d3-0f16-49d6-a1ed-d2243acdcaa8",
+ "data": {
+  "first": {
+   "price": "6000000.00",
+   "number": [
+    {
+     "round": 1,
+     "value": "045037"
+    }
+   ]
+  },
+  "second": {
+   "price": "200000.00",
+   "number": [
+    {
+     "round": 3,
+     "value": "154731"
+    },
+    {
+     "round": 4,
+     "value": "242158"
+    },
+    {
+     "round": 2,
+     "value": "290540"
+    },
+    {
+     "round": 5,
+     "value": "327384"
+    },
+    {
+     "round": 1,
+     "value": "353639"
+    }
+   ]
+  },
+  "third": {
+   "price": "80000.00",
+   "number": [
+    {
+     "round": 9,
+     "value": "055598"
+    },
+    {
+     "round": 2,
+     "value": "181815"
+    },
+    {
+     "round": 4,
+     "value": "442694"
+    },
+    {
+     "round": 7,
+     "value": "449774"
+    },
+    {
+     "round": 8,
+     "value": "451582"
+    },
+    {
+     "round": 1,
+     "value": "465605"
+    },
+    {
+     "round": 10,
+     "value": "580827"
+    },
+    {
+     "round": 5,
+     "value": "720148"
+    },
+    {
+     "round": 3,
+     "value": "856005"
+    },
+    {
+     "round": 6,
+     "value": "913160"
+    }
+   ]
+  },
+  "fourth": {
+   "price": "40000.00",
+   "number": [
+    {
+     "round": 21,
+     "value": "035635"
+    },
+    {
+     "round": 41,
+     "value": "052860"
+    },
+    {
+     "round": 44,
+     "value": "106479"
+    },
+    {
+     "round": 22,
+     "value": "108526"
+    },
+    {
+     "round": 40,
+     "value": "155599"
+    },
+    {
+     "round": 43,
+     "value": "156831"
+    },
+    {
+     "round": 18,
+     "value": "216950"
+    },
+    {
+     "round": 29,
+     "value": "246296"
+    },
+    {
+     "round": 48,
+     "value": "259087"
+    },
+    {
+     "round": 14,
+     "value": "269297"
+    },
+    {
+     "round": 3,
+     "value": "367097"
+    },
+    {
+     "round": 35,
+     "value": "374819"
+    },
+    {
+     "round": 46,
+     "value": "376101"
+    },
+    {
+     "round": 30,
+     "value": "378187"
+    },
+    {
+     "round": 17,
+     "value": "408466"
+    },
+    {
+     "round": 25,
+     "value": "413142"
+    },
+    {
+     "round": 19,
+     "value": "416741"
+    },
+    {
+     "round": 20,
+     "value": "418427"
+    },
+    {
+     "round": 10,
+     "value": "421053"
+    },
+    {
+     "round": 7,
+     "value": "451637"
+    },
+    {
+     "round": 5,
+     "value": "468567"
+    },
+    {
+     "round": 36,
+     "value": "551566"
+    },
+    {
+     "round": 8,
+     "value": "563263"
+    },
+    {
+     "round": 12,
+     "value": "579025"
+    },
+    {
+     "round": 16,
+     "value": "586241"
+    },
+    {
+     "round": 42,
+     "value": "601005"
+    },
+    {
+     "round": 37,
+     "value": "615486"
+    },
+    {
+     "round": 24,
+     "value": "616270"
+    },
+    {
+     "round": 11,
+     "value": "625516"
+    },
+    {
+     "round": 39,
+     "value": "637667"
+    },
+    {
+     "round": 32,
+     "value": "700265"
+    },
+    {
+     "round": 31,
+     "value": "713700"
+    },
+    {
+     "round": 28,
+     "value": "748027"
+    },
+    {
+     "round": 33,
+     "value": "748789"
+    },
+    {
+     "round": 49,
+     "value": "757503"
+    },
+    {
+     "round": 23,
+     "value": "776290"
+    },
+    {
+     "round": 1,
+     "value": "796946"
+    },
+    {
+     "round": 2,
+     "value": "797887"
+    },
+    {
+     "round": 34,
+     "value": "800818"
+    },
+    {
+     "round": 45,
+     "value": "835704"
+    },
+    {
+     "round": 38,
+     "value": "853435"
+    },
+    {
+     "round": 13,
+     "value": "855876"
+    },
+    {
+     "round": 50,
+     "value": "875025"
+    },
+    {
+     "round": 6,
+     "value": "878118"
+    },
+    {
+     "round": 15,
+     "value": "879884"
+    },
+    {
+     "round": 4,
+     "value": "914833"
+    },
+    {
+     "round": 26,
+     "value": "924705"
+    },
+    {
+     "round": 27,
+     "value": "952989"
+    },
+    {
+     "round": 47,
+     "value": "970377"
+    },
+    {
+     "round": 9,
+     "value": "970868"
+    }
+   ]
+  },
+  "fifth": {
+   "price": "20000.00",
+   "number": [
+    {
+     "round": 72,
+     "value": "017235"
+    },
+    {
+     "round": 41,
+     "value": "025171"
+    },
+    {
+     "round": 54,
+     "value": "033101"
+    },
+    {
+     "round": 68,
+     "value": "037397"
+    },
+    {
+     "round": 12,
+     "value": "038104"
+    },
+    {
+     "round": 29,
+     "value": "040525"
+    },
+    {
+     "round": 3,
+     "value": "067414"
+    },
+    {
+     "round": 96,
+     "value": "073958"
+    },
+    {
+     "round": 88,
+     "value": "079599"
+    },
+    {
+     "round": 91,
+     "value": "096224"
+    },
+    {
+     "round": 38,
+     "value": "145773"
+    },
+    {
+     "round": 71,
+     "value": "181821"
+    },
+    {
+     "round": 64,
+     "value": "183045"
+    },
+    {
+     "round": 19,
+     "value": "187289"
+    },
+    {
+     "round": 5,
+     "value": "196633"
+    },
+    {
+     "round": 6,
+     "value": "202104"
+    },
+    {
+     "round": 75,
+     "value": "207919"
+    },
+    {
+     "round": 32,
+     "value": "226876"
+    },
+    {
+     "round": 4,
+     "value": "252170"
+    },
+    {
+     "round": 24,
+     "value": "271885"
+    },
+    {
+     "round": 15,
+     "value": "277937"
+    },
+    {
+     "round": 10,
+     "value": "293202"
+    },
+    {
+     "round": 84,
+     "value": "295811"
+    },
+    {
+     "round": 18,
+     "value": "296425"
+    },
+    {
+     "round": 28,
+     "value": "298088"
+    },
+    {
+     "round": 49,
+     "value": "308092"
+    },
+    {
+     "round": 30,
+     "value": "313456"
+    },
+    {
+     "round": 94,
+     "value": "335896"
+    },
+    {
+     "round": 76,
+     "value": "340382"
+    },
+    {
+     "round": 86,
+     "value": "353355"
+    },
+    {
+     "round": 65,
+     "value": "355172"
+    },
+    {
+     "round": 67,
+     "value": "368085"
+    },
+    {
+     "round": 63,
+     "value": "370814"
+    },
+    {
+     "round": 48,
+     "value": "400618"
+    },
+    {
+     "round": 2,
+     "value": "430702"
+    },
+    {
+     "round": 69,
+     "value": "431918"
+    },
+    {
+     "round": 90,
+     "value": "445308"
+    },
+    {
+     "round": 89,
+     "value": "472993"
+    },
+    {
+     "round": 36,
+     "value": "480731"
+    },
+    {
+     "round": 43,
+     "value": "485226"
+    },
+    {
+     "round": 11,
+     "value": "489609"
+    },
+    {
+     "round": 9,
+     "value": "491899"
+    },
+    {
+     "round": 55,
+     "value": "499431"
+    },
+    {
+     "round": 37,
+     "value": "502855"
+    },
+    {
+     "round": 8,
+     "value": "564326"
+    },
+    {
+     "round": 25,
+     "value": "567601"
+    },
+    {
+     "round": 26,
+     "value": "599176"
+    },
+    {
+     "round": 74,
+     "value": "602430"
+    },
+    {
+     "round": 79,
+     "value": "618976"
+    },
+    {
+     "round": 82,
+     "value": "637137"
+    },
+    {
+     "round": 62,
+     "value": "650032"
+    },
+    {
+     "round": 83,
+     "value": "650062"
+    },
+    {
+     "round": 35,
+     "value": "656418"
+    },
+    {
+     "round": 52,
+     "value": "662279"
+    },
+    {
+     "round": 22,
+     "value": "662785"
+    },
+    {
+     "round": 59,
+     "value": "669286"
+    },
+    {
+     "round": 73,
+     "value": "674467"
+    },
+    {
+     "round": 100,
+     "value": "677508"
+    },
+    {
+     "round": 34,
+     "value": "682852"
+    },
+    {
+     "round": 58,
+     "value": "697538"
+    },
+    {
+     "round": 50,
+     "value": "705423"
+    },
+    {
+     "round": 1,
+     "value": "711126"
+    },
+    {
+     "round": 14,
+     "value": "712482"
+    },
+    {
+     "round": 46,
+     "value": "724766"
+    },
+    {
+     "round": 39,
+     "value": "735375"
+    },
+    {
+     "round": 57,
+     "value": "743911"
+    },
+    {
+     "round": 93,
+     "value": "755038"
+    },
+    {
+     "round": 98,
+     "value": "755855"
+    },
+    {
+     "round": 31,
+     "value": "768771"
+    },
+    {
+     "round": 13,
+     "value": "773082"
+    },
+    {
+     "round": 27,
+     "value": "784755"
+    },
+    {
+     "round": 87,
+     "value": "792343"
+    },
+    {
+     "round": 47,
+     "value": "800661"
+    },
+    {
+     "round": 95,
+     "value": "805397"
+    },
+    {
+     "round": 92,
+     "value": "808448"
+    },
+    {
+     "round": 40,
+     "value": "811118"
+    },
+    {
+     "round": 42,
+     "value": "818288"
+    },
+    {
+     "round": 78,
+     "value": "824785"
+    },
+    {
+     "round": 60,
+     "value": "837033"
+    },
+    {
+     "round": 97,
+     "value": "839047"
+    },
+    {
+     "round": 61,
+     "value": "848838"
+    },
+    {
+     "round": 51,
+     "value": "855790"
+    },
+    {
+     "round": 77,
+     "value": "856621"
+    },
+    {
+     "round": 81,
+     "value": "858126"
+    },
+    {
+     "round": 21,
+     "value": "882112"
+    },
+    {
+     "round": 16,
+     "value": "883405"
+    },
+    {
+     "round": 53,
+     "value": "884356"
+    },
+    {
+     "round": 44,
+     "value": "899728"
+    },
+    {
+     "round": 85,
+     "value": "900733"
+    },
+    {
+     "round": 17,
+     "value": "906715"
+    },
+    {
+     "round": 80,
+     "value": "921339"
+    },
+    {
+     "round": 7,
+     "value": "943090"
+    },
+    {
+     "round": 66,
+     "value": "943479"
+    },
+    {
+     "round": 70,
+     "value": "976102"
+    },
+    {
+     "round": 56,
+     "value": "976702"
+    },
+    {
+     "round": 99,
+     "value": "978367"
+    },
+    {
+     "round": 33,
+     "value": "985977"
+    },
+    {
+     "round": 45,
+     "value": "992165"
+    },
+    {
+     "round": 23,
+     "value": "996754"
+    },
+    {
+     "round": 20,
+     "value": "998111"
+    }
+   ]
+  },
+  "last2": {
+   "price": "2000.00",
+   "number": [
+    {
+     "round": 1,
+     "value": "95"
+    }
+   ]
+  },
+  "last3f": {
+   "price": "4000.00",
+   "number": [
+    {
+     "round": 2,
+     "value": "247"
+    },
+    {
+     "round": 1,
+     "value": "458"
+    }
+   ]
+  },
+  "last3b": {
+   "price": "4000.00",
+   "number": [
+    {
+     "round": 2,
+     "value": "331"
+    },
+    {
+     "round": 1,
+     "value": "755"
+    }
+   ]
+  },
+  "near1": {
+   "price": "100000.00",
+   "number": [
+    {
+     "round": 1,
+     "value": "045036"
+    },
+    {
+     "round": 2,
+     "value": "045038"
+    }
+   ]
+  }
+ },
+ "n3": null
+}
