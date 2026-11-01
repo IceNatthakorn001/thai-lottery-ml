@@ -5,99 +5,99 @@
   {
    "name": "chi2_uniform",
    "target": "last2",
-   "statistic": 99.28571428571429,
-   "p_value": 0.47302228319783163,
+   "statistic": 100.8549346016647,
+   "p_value": 0.42922900434323197,
    "passed": true
   },
   {
    "name": "chi2_uniform",
    "target": "first_prize_d1",
-   "statistic": 7.736842105263158,
-   "p_value": 0.5608683293167829,
+   "statistic": 7.685939553219449,
+   "p_value": 0.5660792555130266,
    "passed": true
   },
   {
    "name": "chi2_uniform",
    "target": "first_prize_d2",
-   "statistic": 7.394736842105263,
-   "p_value": 0.596093535972623,
+   "statistic": 7.107752956636005,
+   "p_value": 0.6259017323225011,
    "passed": true
   },
   {
    "name": "chi2_uniform",
    "target": "first_prize_d3",
-   "statistic": 5.0,
-   "p_value": 0.8343082601934075,
+   "statistic": 4.795006570302235,
+   "p_value": 0.8517993569617461,
    "passed": true
   },
   {
    "name": "chi2_uniform",
    "target": "first_prize_d4",
-   "statistic": 10.973684210526317,
-   "p_value": 0.27751706764091494,
+   "statistic": 10.49802890932983,
+   "p_value": 0.31168978052580104,
    "passed": true
   },
   {
    "name": "chi2_uniform",
    "target": "first_prize_d5",
-   "statistic": 9.078947368421053,
-   "p_value": 0.43001882391275076,
+   "statistic": 8.921156373193167,
+   "p_value": 0.4445838137994993,
    "passed": true
   },
   {
    "name": "chi2_uniform",
    "target": "first_prize_d6",
-   "statistic": 25.815789473684212,
-   "p_value": 0.0021896451517476843,
+   "statistic": 26.187910643889623,
+   "p_value": 0.0019032197455997515,
    "passed": false
   },
   {
    "name": "runs",
    "target": "last2",
-   "statistic": -0.17372047062320373,
-   "p_value": 0.8620851489096935,
+   "statistic": -0.13875926952934525,
+   "p_value": 0.8896403807468863,
    "passed": true
   },
   {
    "name": "ljung_box",
    "target": "last2",
-   "statistic": 10.952884963851806,
-   "p_value": 0.3612004785284622,
+   "statistic": 10.610316178956298,
+   "p_value": 0.388672268064178,
    "passed": true
   },
   {
    "name": "pair_independence",
    "target": "first_prize_d1_d2",
-   "statistic": 73.61149513724165,
-   "p_value": 0.7075808950234829,
+   "statistic": 73.00699305464751,
+   "p_value": 0.7247701319254529,
    "passed": true
   },
   {
    "name": "pair_independence",
    "target": "first_prize_d2_d3",
-   "statistic": 78.25641622579144,
-   "p_value": 0.5657173856228692,
+   "statistic": 76.84526697437936,
+   "p_value": 0.6100867062215772,
    "passed": true
   },
   {
    "name": "pair_independence",
    "target": "first_prize_d3_d4",
-   "statistic": 83.97844485957691,
-   "p_value": 0.3884154666923113,
+   "statistic": 84.70852747430551,
+   "p_value": 0.3672105686237215,
    "passed": true
   },
   {
    "name": "pair_independence",
    "target": "first_prize_d4_d5",
-   "statistic": 85.55419586074554,
-   "p_value": 0.34329549699696293,
+   "statistic": 86.94412266244743,
+   "p_value": 0.30567316796186955,
    "passed": true
   },
   {
    "name": "pair_independence",
    "target": "first_prize_d5_d6",
-   "statistic": 68.70872187396847,
-   "p_value": 0.8330472115875819,
+   "statistic": 68.83714140830878,
+   "p_value": 0.8302171370741559,
    "passed": true
   }
  ]
